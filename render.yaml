@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: logictwins-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && npm ci --prefix frontend && npm run build --prefix frontend
+    startCommand: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: ENABLE_LIVE_AI
+        value: "false"
+      - key: MAX_REQUESTS_PER_SESSION
+        value: "12"
+      - key: MAX_REQUESTS_PER_DAY
+        value: "120"
