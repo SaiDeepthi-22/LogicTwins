@@ -11,3 +11,10 @@ __pycache__/
 node_modules/
 dist/
 test-results/
+cat >> .gitignore <<'EOF'
+# Personal hackathon preparation files
+SUBMISSION.md
+START_HERE.md
+docs/demo.md
+docs/submission_checklist.md
+EOF
